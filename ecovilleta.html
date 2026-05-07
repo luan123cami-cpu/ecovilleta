@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eco Villeta – Recuperadores Ambientales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --verde: #2e7d32;
+      --verde-claro: #66bb6a;
+      --amarillo: #c8e600;
+      --negro: #0f1a0f;
+      --blanco: #f4f9f4;
+      --gris: #e8f0e8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--negro);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(15,26,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,230,0,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--amarillo);
+      line-height: 1.1;
+    }
+    .nav-logo span { display: block; font-size: 0.65rem; letter-spacing: 4px; color: var(--verde-claro); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--blanco); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.75; transition: opacity .2s, color .2s; }
+    .nav-links a:hover { opacity: 1; color: var(--amarillo); }
+
+    .btn-nav {
+      background: var(--amarillo); color: var(--negro);
+      padding: .55rem 1.4rem; border-radius: 2px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      text-decoration: none; transition: background .2s;
+    }
+    .btn-nav:hover { background: var(--verde-claro); }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 3rem 5rem;
+      position: relative;
+      background: linear-gradient(160deg, #0a1a0a 0%, #1b3a1b 50%, #0f2e0f 100%);
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(8rem, 20vw, 22rem);
+      color: rgba(46,125,50,0.08);
+      white-space: nowrap;
+      pointer-events: none; user-select: none;
+      letter-spacing: -4px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--amarillo); color: var(--negro);
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+      padding: .35rem 1rem; border-radius: 2px;
+      margin-bottom: 1.5rem; width: fit-content;
+      animation: fadeUp .6s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: -1px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero-title em { color: var(--amarillo); font-style: normal; }
+
+    .hero-sub {
+      margin-top: 1.8rem;
+      font-size: 1rem; font-weight: 300; opacity: 0.65; max-width: 40ch;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; align-items: center;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--amarillo); color: var(--negro);
+      padding: .85rem 2.2rem; border-radius: 2px;
+      font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem;
+      text-decoration: none; transition: transform .15s, background .2s;
+    }
+    .btn-primary:hover { background: var(--verde-claro); transform: translateY(-2px); }
+
+    .hero-times {
+      position: absolute; right: 3rem; bottom: 5rem;
+      display: flex; gap: 1.5rem;
+    }
+    .hero-times span {
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; opacity: 0.45;
+      cursor: pointer; transition: opacity .2s;
+    }
+    .hero-times span.active, .hero-times span:hover { opacity: 1; color: var(--amarillo); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; opacity: 0.45;
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 2rem;
+    }
+
+    /* ── NOSOTROS ── */
+    #nosotros {
+      background: var(--blanco); color: var(--negro);
+    }
+    .nosotros-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: start; margin-top: 3rem;
+    }
+    .quienes {
+      font-size: 1.05rem; line-height: 1.75; opacity: 0.75;
+    }
+    .valores-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .valor-card {
+      background: var(--negro); color: var(--blanco);
+      padding: 1.4rem 1.6rem; border-radius: 4px;
+      border-left: 3px solid var(--amarillo);
+    }
+    .valor-card h4 { font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--amarillo); margin-bottom: .4rem; }
+    .valor-card p { font-size: 0.82rem; opacity: 0.65; line-height: 1.5; }
+
+    .mision-vision {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;
+    }
+    .mv-card {
+      background: var(--verde); color: var(--blanco);
+      padding: 2rem; border-radius: 4px;
+    }
+    .mv-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; margin-bottom: .75rem; letter-spacing: 1px; }
+    .mv-card p { font-size: 0.88rem; line-height: 1.7; opacity: 0.88; }
+
+    /* ── SERVICIOS ── */
+    #servicios {
+      background: #111d11;
+    }
+    .servicios-header {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .servicios-header p { font-size: 0.95rem; opacity: 0.55; max-width: 40ch; line-height: 1.7; }
+
+    .servicios-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .servicio-card {
+      background: #1a2e1a;
+      border: 1px solid rgba(200,230,0,0.1);
+      border-radius: 6px; padding: 2rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .servicio-card:hover { border-color: var(--amarillo); transform: translateY(-4px); }
+
+    .servicio-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--amarillo); display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.4rem;
+    }
+    .servicio-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; margin-bottom: .6rem; letter-spacing: .5px; }
+    .servicio-card p { font-size: 0.85rem; opacity: 0.6; line-height: 1.65; }
+
+    .sub-tipos {
+      display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem;
+    }
+    .tipo-badge {
+      background: rgba(200,230,0,0.1); color: var(--amarillo);
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      padding: .3rem .75rem; border-radius: 20px; border: 1px solid rgba(200,230,0,0.2);
+    }
+
+    /* ── PROCESO ── */
+    #proceso {
+      background: var(--blanco); color: var(--negro);
+    }
+    .proceso-intro { font-size: 0.95rem; opacity: 0.6; max-width: 50ch; line-height: 1.75; margin-bottom: 3rem; }
+
+    .pasos {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+      position: relative;
+    }
+    .pasos::before {
+      content: '';
+      position: absolute; top: 28px; left: 5%; right: 5%;
+      height: 2px; background: linear-gradient(90deg, var(--verde), var(--amarillo));
+    }
+    .paso {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 0 1rem;
+    }
+    .paso-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--negro); color: var(--amarillo);
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1;
+      border: 3px solid var(--amarillo);
+      margin-bottom: 1.2rem;
+    }
+    .paso h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: .4rem; }
+    .paso p { font-size: 0.8rem; opacity: 0.6; line-height: 1.5; }
+
+    /* ── AGENDAMIENTO ── */
+    #agendamiento {
+      background: #0f1a0f;
+    }
+    .agenda-wrap {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; margin-top: 2rem;
+    }
+    .agenda-desc { font-size: 0.95rem; opacity: 0.6; line-height: 1.75; }
+
+    .form-card {
+      background: #1a2e1a; border: 1px solid rgba(200,230,0,0.15);
+      border-radius: 8px; padding: 2.5rem;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group.full { grid-column: 1/-1; }
+    .form-group label { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.55; }
+    .form-group input, .form-group select {
+      background: #0f1a0f; border: 1px solid rgba(200,230,0,0.2);
+      border-radius: 4px; padding: .75rem 1rem;
+      color: var(--blanco); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--amarillo); }
+    .form-group select option { background: #0f1a0f; }
+
+    .btn-enviar {
+      margin-top: 1.5rem; width: 100%;
+      background: var(--amarillo); color: var(--negro);
+      border: none; padding: 1rem; border-radius: 4px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-enviar:hover { background: var(--verde-claro); transform: translateY(-2px); }
+
+    /* ── CONTACTO ── */
+    #contacto {
+      background: var(--verde); color: var(--blanco);
+    }
+    .contacto-inner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;
+    }
+    .contacto-inner p { font-size: 1rem; opacity: 0.8; max-width: 40ch; line-height: 1.7; }
+    .contacto-icons { display: flex; gap: 1.2rem; margin-top: 1.5rem; }
+    .icono-btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; cursor: pointer; transition: background .2s;
+    }
+    .icono-btn:hover { background: var(--amarillo); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--negro); border-top: 1px solid rgba(200,230,0,0.1);
+      text-align: center; padding: 2rem 3rem;
+      font-size: 0.78rem; opacity: 0.4; letter-spacing: 1px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .nosotros-grid, .mision-vision, .servicios-grid, .pasos,
+      .agenda-wrap, .form-grid { grid-template-columns: 1fr; }
+      .valores-grid { grid-template-columns: 1fr 1fr; }
+      .hero-bg-text { font-size: 5rem; }
+      #inicio { padding: 0 1.5rem 4rem; }
+      .hero-times { right: 1.5rem; bottom: 4rem; }
+      .pasos::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    Eco Villeta
+    <span>Recuperadores Ambientales</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#agendamiento">Agendamiento</a></li>
+  </ul>
+  <a href="#contacto" class="btn-nav">Contáctanos</a>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg-text">ECO</div>
+  <div class="hero-badge">♻ Reducir · Reutilizar · Reciclar</div>
+  <h1 class="hero-title">Recolección<br>eficiente para<br>un <em>futuro</em><br>más limpio</h1>
+  <p class="hero-sub">Gestión de residuos responsable para hogares, empresas y comunidades en Villeta y la región.</p>
+  <div class="hero-cta">
+    <a href="#agendamiento" class="btn-primary">Agendar recolección</a>
+  </div>
+  <div class="hero-times">
+    <span class="active">Mañana</span>
+    <span>Tarde</span>
+    <span>Noche</span>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="section-label">Quiénes somos</div>
+  <h2 class="section-title">Nosotros</h2>
+  <div class="nosotros-grid">
+    <div>
+      <p class="quienes">
+        <strong>Recuperadores Ambientales Ecovilleta</strong> es una empresa dedicada a la recolección y gestión de residuos, promoviendo prácticas responsables con el medio ambiente. Trabajamos con hogares, empresas e industrias para garantizar un manejo adecuado y sostenible de los residuos sólidos.
+      </p>
+      <div class="mision-vision" style="margin-top:2rem;">
+        <div class="mv-card">
+          <h3>Misión</h3>
+          <p>Brindar servicios de recolección y aprovechamiento de residuos sólidos, contribuyendo al cuidado del medio ambiente mediante procesos eficientes y sostenibles.</p>
+        </div>
+        <div class="mv-card" style="background:#1b5e20;">
+          <h3>Visión</h3>
+          <p>Ser una empresa reconocida a nivel regional por su compromiso ambiental y la calidad en la prestación de servicios de recolección y reciclaje.</p>
+        </div>
+      </div>
+    </div>
+    <div class="valores-grid">
+      <div class="valor-card">
+        <h4>🌱 Responsabilidad</h4>
+        <p>Ambiental en cada acción que realizamos.</p>
+      </div>
+      <div class="valor-card">
+        <h4>🤝 Compromiso</h4>
+        <p>Con nuestros clientes y el planeta.</p>
+      </div>
+      <div class="valor-card">
+        <h4>⚡ Eficiencia</h4>
+        <p>Procesos ágiles y resultados confiables.</p>
+      </div>
+      <div class="valor-card">
+        <h4>👥 Trabajo en equipo</h4>
+        <p>Colaboración para lograr un mayor impacto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-header">
+    <div>
+      <div class="section-label">Lo que hacemos</div>
+      <h2 class="section-title">Nuestros Servicios</h2>
+    </div>
+    <p>Transformamos los espacios públicos y privados con soluciones innovadoras de limpieza y gestión de residuos.</p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <div class="servicio-icon">🚛</div>
+      <h3>Recolección de Residuos</h3>
+      <p>Servicio programado para recoger residuos en hogares, empresas y comunidades con rutas eficientes.</p>
+      <div class="sub-tipos">
+        <span class="tipo-badge">Domésticos</span>
+        <span class="tipo-badge">Comerciales</span>
+        <span class="tipo-badge">Industriales</span>
+      </div>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">♻️</div>
+      <h3>Reciclaje</h3>
+      <p>Clasificación y aprovechamiento de materiales reciclables como plástico, vidrio y cartón.</p>
+      <div class="sub-tipos">
+        <span class="tipo-badge">Plástico</span>
+        <span class="tipo-badge">Vidrio</span>
+        <span class="tipo-badge">Cartón</span>
+      </div>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🌿</div>
+      <h3>Gestión Ambiental</h3>
+      <p>Asesoría en el manejo adecuado de residuos y prácticas sostenibles para tu empresa o comunidad.</p>
+      <div class="sub-tipos">
+        <span class="tipo-badge">Asesoría</span>
+        <span class="tipo-badge">Capacitación</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="section-label">Cómo funciona</div>
+  <h2 class="section-title">Proceso del Servicio</h2>
+  <p class="proceso-intro">En Ecovilleta ofrecemos un proceso sencillo y eficiente para la recolección de residuos, garantizando un manejo adecuado y responsable.</p>
+  <div class="pasos">
+    <div class="paso">
+      <div class="paso-num">1</div>
+      <h4>Solicitud</h4>
+      <p>El usuario agenda el servicio en línea o por teléfono.</p>
+    </div>
+    <div class="paso">
+      <div class="paso-num">2</div>
+      <h4>Programación</h4>
+      <p>Se asigna fecha y hora según disponibilidad.</p>
+    </div>
+    <div class="paso">
+      <div class="paso-num">3</div>
+      <h4>Recolección</h4>
+      <p>Se recogen los residuos en el lugar indicado.</p>
+    </div>
+    <div class="paso">
+      <div class="paso-num">4</div>
+      <h4>Clasificación</h4>
+      <p>Se separan los residuos por tipo de material.</p>
+    </div>
+    <div class="paso">
+      <div class="paso-num">5</div>
+      <h4>Disposición final</h4>
+      <p>Se reciclan o se manejan correctamente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMIENTO -->
+<section id="agendamiento">
+  <div class="section-label">Agenda tu recolección</div>
+  <h2 class="section-title">Agendar Recolección</h2>
+  <div class="agenda-wrap">
+    <div>
+      <p class="agenda-desc">¿Listo para dar el paso hacia un entorno más limpio? Completa el formulario y uno de nuestros operadores se comunicará contigo para confirmar tu cita.</p>
+    </div>
+    <div class="form-card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Tu nombre"/>
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" placeholder="+57 300 000 0000"/>
+        </div>
+        <div class="form-group">
+          <label>Dirección</label>
+          <input type="text" placeholder="Calle, barrio, municipio"/>
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="correo@ejemplo.com"/>
+        </div>
+        <div class="form-group">
+          <label>Tipo de residuo</label>
+          <select>
+            <option value="">Selecciona...</option>
+            <option>Doméstico</option>
+            <option>Comercial</option>
+            <option>Industrial</option>
+            <option>Reciclable</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Día / Hora preferida</label>
+          <input type="datetime-local"/>
+        </div>
+      </div>
+      <button class="btn-enviar" onclick="alert('¡Solicitud enviada! Nos comunicaremos pronto.')">Enviar solicitud</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-inner">
+    <div>
+      <div class="section-label" style="color:rgba(255,255,255,0.6)">Escríbenos</div>
+      <h2 class="section-title">Contáctanos</h2>
+      <p>Si deseas más información sobre nuestros servicios o agendar una recolección, no dudes en comunicarte. Estamos comprometidos con brindarte una atención oportuna y eficiente.</p>
+      <div class="contacto-icons">
+        <div class="icono-btn" title="WhatsApp">📱</div>
+        <div class="icono-btn" title="Correo">✉️</div>
+        <div class="icono-btn" title="Ubicación">📍</div>
+      </div>
+    </div>
+    <div>
+      <a href="#agendamiento" class="btn-primary" style="font-size:1rem; padding:1.1rem 2.8rem;">Agendar ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Asociación de Recuperadores Ambientales Eco Villeta · Todos los derechos reservados
+</footer>
+
+<script>
+  // Hero time toggle
+  document.querySelectorAll('.hero-times span').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.hero-times span').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.servicio-card, .valor-card, .mv-card, .paso').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
